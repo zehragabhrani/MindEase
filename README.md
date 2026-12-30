@@ -1,15 +1,3 @@
----
-title: MindEase
-emoji: 🧠
-colorFrom: blue
-colorTo: indigo
-sdk: streamlit
-sdk_version: 1.41.1
-python_version: "3.12"
-app_file: app.py
-pinned: false
----
-
 # MindEase — AI-Powered Emotional Support Chatbot
 
 MindEase is a Cognitive Behavioral Therapy (CBT)–inspired emotional support chatbot built with **Python**, **Streamlit**, **Scikit-learn**, **TextBlob**, and **Groq (Llama 3.3 70B)**. It classifies the emotion behind a user's message, estimates emotional intensity, detects crisis phrases, generates supportive responses in English or Roman Urdu, tracks session emotional trends, plots analytics charts, and exports a downloadable PDF mental health summary report.
@@ -37,7 +25,7 @@ MindEase is a Cognitive Behavioral Therapy (CBT)–inspired emotional support ch
 - **Machine Learning & NLP:** Scikit-learn (`TfidfVectorizer`, `LogisticRegression`), TextBlob, NLTK (notebook), Python `re`
 - **LLM Integration:** Groq Python SDK (`llama-3.3-70b-versatile`, `temperature=0.7`)
 - **Visualization & Reporting:** Matplotlib, ReportLab
-- **Configuration:** `python-dotenv`, environment variables / Hugging Face Space Secrets / Streamlit Secrets
+- **Configuration:** `python-dotenv`, environment variables, Streamlit Secrets (`st.secrets`)
 
 ---
 
@@ -69,7 +57,7 @@ MindEase/
 ├── requirements.txt                    # Python dependencies
 ├── .env.example                        # Placeholder environment variable template
 ├── .gitignore                          # Git ignore rules (excludes secrets/caches)
-└── README.md                           # Project docs & Hugging Face Spaces metadata
+└── README.md                           # Project documentation
 ```
 
 ---
@@ -118,12 +106,16 @@ MindEase/
 
 ---
 
-## Deploying to Hugging Face Spaces
+## Deploying to Streamlit Community Cloud
 
-1. Create (or open) a **Streamlit** Space on Hugging Face.
-2. Ensure `README.md` retains the YAML frontmatter at the top (`sdk: streamlit`, `app_file: app.py`, `python_version: "3.12"`).
-3. Push the repository contents (including `app.py`, `requirements.txt`, and `models/*.pkl`) to the Space.
-4. In the Space's **Settings → Variables and secrets**, add a **Secret**:
-   - Name: `GROQ_API_KEY`
-   - Value: your Groq API key
-5. Restart/rebuild the Space. Never commit API keys to source code.
+1. Push this project to a **private** GitHub repository (`MindEase`).
+2. Go to [https://share.streamlit.io/](https://share.streamlit.io/) and sign in with GitHub.
+3. Click **Create app** → select your private `MindEase` repository, branch `main`, and main file path `app.py`.
+4. Open **Advanced settings**:
+   - Select **Python 3.12** (compatible with `scikit-learn==1.6.1` in `requirements.txt`).
+   - Add your Groq API key under **Secrets** (TOML format):
+     ```toml
+     GROQ_API_KEY = "your_groq_api_key_here"
+     ```
+5. Click **Deploy!** (never commit API keys or `.streamlit/secrets.toml` to GitHub).
+6. To keep the app private and share it with interviewers, configure sharing/viewer access inside the app's **Share** settings on Streamlit Community Cloud.
