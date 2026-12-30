@@ -1003,7 +1003,13 @@ def chatbot_reply(user_text):
     # 🤖 Generate base response
     try:
         response_text = generate_llama_response(user_text, emotion, intensity)
-    except Exception:
+        print("[MindEase] Groq LLM response generated successfully.", flush=True)
+    except Exception as exc:
+        safe_err = re.sub(r"gsk_[A-Za-z0-9]+", "<REDACTED>", str(exc))
+        print(
+            f"[MindEase] Groq API call failed ({type(exc).__name__}): {safe_err}",
+            flush=True,
+        )
         response_text = generate_dynamic_response(user_text, emotion, intensity)["response"]
 
     # ================= CONTEXT VARIATIONS =================
